@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Madrid Colombia - Tienda Oficial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+            color: #1a1a1a;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #001f3f 0%, #003366 100%);
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav a:hover {
+            color: #FFD700;
+            transform: translateY(-2px);
+        }
+
+        .cart-icon {
+            background: #FFD700;
+            color: #001f3f;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff0000;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #001f3f 0%, #003366 100%);
+            padding: 80px 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="rgba(255,215,0,0.05)"/></svg>');
+            background-size: 200px;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            from { transform: translateX(0); }
+            to { transform: translateX(200px); }
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            animation: slideDown 1s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes slideDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 24px;
+            color: #FFD700;
+            font-weight: 600;
+            animation: fadeIn 1.5s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .keywords {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .keyword-list {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .keyword {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #001f3f;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 14px;
+            animation: bounce 2s infinite;
+            animation-delay: calc(var(--i) * 0.1s);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 50px 30px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #001f3f;
+            font-weight: bold;
+            position: relative;
+            animation: slideRight 1s ease-out;
+        }
+
+        @keyframes slideRight {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 150px;
+            height: 4px;
+            background: #FFD700;
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #001f3f 0%, #003366 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: #FFD700;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #001f3f;
+            margin-bottom: 12px;
+        }
+
+        .product-desc {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            font-size: 28px;
+            color: #FFD700;
+            font-weight: bold;
+            margin-bottom: 18px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .add-to-cart {
+            background: linear-gradient(135deg, #001f3f 0%, #003366 100%);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 31, 63, 0.4);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.5);
+            cursor: pointer;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.15);
+        }
+
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-cart {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .close-cart:hover {
+            color: #001f3f;
+            transform: rotate(90deg);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 15px;
+        }
+
+        .cart-total {
+            font-size: 28px;
+            font-weight: bold;
+            color: #001f3f;
+            text-align: right;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 3px solid #FFD700;
+        }
+
+        .checkout-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 25px;
+            transition: all 0.3s;
+        }
+
+        .checkout-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #001f3f 0%, #003366 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer h3 {
+            color: #FFD700;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #FFD700;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 18px;
+        }
+
+        .remove-item {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .remove-item:hover {
+            background: #cc0000;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">⚽ REAL MADRID</div>
+            <nav class="nav">
+                <a href="#productos">PRODUCTOS</a>
+                <a href="#historia">HISTORIA</a>
+                <a href="#estadio">ESTADIO</a>
+                <a href="#contacto">CONTACTO</a>
+            </nav>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒 CARRITO
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>HALA MADRID</h1>
+        <p>TIENDA OFICIAL EN COLOMBIA - PRODUCTOS AUTÉNTICOS</p>
+    </section>
+
+    <section class="keywords">
+        <div class="keyword-list">
+            <span class="keyword" style="--i: 0">CAMPEONES</span>
+            <span class="keyword" style="--i: 1">15 COPAS DE EUROPA</span>
+            <span class="keyword" style="--i: 2">TRADICIÓN</span>
+            <span class="keyword" style="--i: 3">EXCELENCIA</span>
+            <span class="keyword" style="--i: 4">HISTORIA</span>
+            <span class="keyword" style="--i: 5">GLORIA</span>
+            <span class="keyword" style="--i: 6">BERNABÉU</span>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title" id="productos">PRODUCTOS OFICIALES</h2>
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <span class="close-cart" onclick="toggleCart()">✕</span>
+            <h2 style="color: #001f3f; margin-bottom: 30px; font-size: 32px;">MI CARRITO</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total" id="cartTotal"></div>
+            <button class="checkout-btn" onclick="checkout()">FINALIZAR COMPRA VÍA WHATSAPP</button>
+        </div>
+    </div>
+
+    <a href="https://wa.me/573201234567" target="_blank" class="whatsapp-float" title="Contáctanos por WhatsApp">
+        📱
+    </a>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>REAL MADRID COLOMBIA</h3>
+            <p style="margin-bottom: 20px;">Productos oficiales del club más grande del mundo</p>
+            <div class="footer-links">
+                <a href="#productos">Productos</a>
+                <a href="#historia">Historia</a>
+                <a href="#estadio">Estadio Santiago Bernabéu</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+            <p style="margin-top: 30px; color: #FFD700;">WhatsApp: +57 320 123 4567</p>
+            <p style="margin-top: 15px; opacity: 0.8;">© 2025 Real Madrid Colombia. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            { id: 1, name: 'Camiseta Titular 2024/25', desc: 'Camiseta oficial blanca con tecnología Adidas', price: 399000, icon: '👕' },
+            { id: 2, name: 'Camiseta Suplente 2024/25', desc: 'Segunda equipación oficial del Real Madrid', price: 399000, icon: '👔' },
+            { id: 3, name: 'Chaqueta de Entrenamiento', desc: 'Chaqueta oficial con escudo bordado', price: 329000, icon: '🧥' },
+            { id: 4, name: 'Pantalón Oficial', desc: 'Pantalón de entrenamiento profesional', price: 189000, icon: '👖' },
+            { id: 5, name: 'Bufanda Oficial', desc: 'Bufanda tejida con colores del club', price: 89000, icon: '🧣' },
+            { id: 6, name: 'Gorra Oficial', desc: 'Gorra ajustable con escudo bordado', price: 119000, icon: '🧢' },
+            { id: 7, name: 'Balón Adidas UCL', desc: 'Balón oficial Champions League talla 5', price: 279000, icon: '⚽' },
+            { id: 8, name: 'Sudadera con Capucha', desc: 'Sudadera oficial de algodón premium', price: 299000, icon: '👘' },
+            { id: 9, name: 'Medias Oficiales', desc: 'Set de 3 pares de medias oficiales', price: 79000, icon: '🧦' }
+        ];
+
+        let cart = [];
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <div class="product-image">${p.icon}</div>
+                    <div class="product-info">
+                        <div class="product-name">${p.name}</div>
+                        <div class="product-desc">${p.desc}</div>
+                        <div class="product-price">$${p.price.toLocaleString('es-CO')} COP</div>
+                        <button class="add-to-cart" onclick="addToCart(${p.id})">
+                            AGREGAR AL CARRITO
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCart();
+            showNotification('Producto agregado al carrito');
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart">Tu carrito está vacío</div>';
+                cartTotal.innerHTML = '';
+                return;
+            }
+            
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div>
+                        <div style="font-weight: bold; color: #001f3f; margin-bottom: 5px;">${item.name}</div>
+                        <div style="color: #666;">Cantidad: ${item.quantity}</div>
+                        <div style="color: #FFD700; font-weight: bold; margin-top: 5px;">
+                            $${(item.price * item.quantity).toLocaleString('es-CO')} COP
+                        </div>
+                    </div>
+                    <button class="remove-item" onclick="removeFromCart(${item.id})">Eliminar</button>
+                </div>
+            `).join('');
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.innerHTML = `TOTAL: $${total.toLocaleString('es-CO')} COP`;
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            let message = '¡Hola! Quiero realizar el siguiente pedido:%0A%0A';
+            
+            cart.forEach(item => {
+                message += `${item.icon} ${item.name}%0ACantidad: ${item.quantity}%0APrecio: $${(item.price * item.quantity).toLocaleString('es-CO')} COP%0A%0A`;
+            });
+            
+            message += `*TOTAL: $${total.toLocaleString('es-CO')} COP*`;
+            
+            window.open(`https://wa.me/573201234567?text=${message}`, '_blank');
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 30px;
+                background: #25D366;
+                color: white;
+                padding: 20px 30px;
+                border-radius: 10px;
+                font-weight: bold;
+                z-index: 3000;
+                animation: slideIn 0.3s ease-out;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => notification.remove(), 300);
+            }, 2000);
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>
